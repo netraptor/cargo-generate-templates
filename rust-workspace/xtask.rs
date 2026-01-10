@@ -4,10 +4,10 @@
 edition = "2024"
 
 [dependencies]
-cargo_metadata = "0.22.0"
+cargo_metadata = "0.23.1"
 clap = { version = "4.5", features = ["derive"] }
 color-eyre = "0.6.5"
-duct = "1.1.0"
+duct = "1.1.1"
 ---
 
 use std::path::PathBuf;
@@ -24,6 +24,7 @@ struct CliArgs {
 
 #[derive(Debug, Subcommand)]
 enum Task {
+    Run,
     Build,
     Install { install_dir: PathBuf },
 }
@@ -32,6 +33,10 @@ fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
 
     match CliArgs::parse().task {
+        Task::Run => {
+            task_step("Running with debug profile");
+            let _ = cmd!("cargo", "run").run()?;
+        },
         Task::Build => {
             task_step("Building with debug profile");
             let _ = cmd!("cargo", "build").run()?;
@@ -70,7 +75,7 @@ fn task_step<M: std::fmt::Display>(msg: M) {
     println!("==> {msg}");
 }
 
-const CARGO_METADATA: std::sync::LazyLock<Option<cargo_metadata::Metadata>> =
+static CARGO_METADATA: std::sync::LazyLock<Option<cargo_metadata::Metadata>> =
     std::sync::LazyLock::new(|| cargo_metadata::MetadataCommand::new().exec().ok());
 
 fn get_cargo_metadata() -> color_eyre::Result<cargo_metadata::Metadata> {
