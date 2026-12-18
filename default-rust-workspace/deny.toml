@@ -1,0 +1,17 @@
+[advisories]
+ignore = []
+
+[licenses]
+allow = [
+    # "MPL-2.0",
+    # "MIT",
+    # "Apache-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+skip = []
+skip-tree = []
+
+[sources]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

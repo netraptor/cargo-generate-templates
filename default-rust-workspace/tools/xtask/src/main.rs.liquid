@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: {{license}}
+
+mod utils;
+
+use clap::{Parser, Subcommand};
+
+
+#[derive(Debug, Parser)]
+struct Cli {
+    #[command(subcommand)]
+    task: Task,
+}
+
+#[derive(Debug, Subcommand)]
+enum Task {
+    Clippy,
+    DenyCheck,
+}
+
+fn main() -> color_eyre::Result<()> {
+    color_eyre::install()?;
+
+    match Cli::parse().task {
+        Task::Clippy => {
+            duct::cmd!("cargo", "clippy").run()?;
+        },
+        Task::DenyCheck => {
+            duct::cmd!("cargo", "deny", "check").run()?;
+        },
+    }
+
+    Ok(())
+}

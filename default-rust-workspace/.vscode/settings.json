@@ -1,0 +1,55 @@
+{
+    "chat.agent.enabled": false,
+    "chat.disableAIFeatures": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "git.confirmSync": false,
+    "git.enableCommitSigning": true,
+    "rust-analyzer.imports.granularity.group": "crate",
+    "rust-analyzer.imports.prefix": "self",
+    "rust-analyzer.rustfmt.extraArgs": [
+        "+nightly"
+    ],
+    "rust-analyzer.procMacro.ignored": {
+        "core": [
+            "println",
+            "eprintln",
+            "todo",
+            "panic",
+            "unimplemented",
+            "unreachable",
+        ],
+        "std" : [
+            "println",
+            "eprintln",
+            "todo",
+            "panic",
+            "unimplemented",
+            "unreachable",
+        ],
+        "tracing": [
+            "debug",
+            "debug_span",
+            "enabled",
+            "error",
+            "error_span",
+            "event",
+            "event_enabled",
+            "info",
+            "info_span",
+            "record_all",
+            "span",
+            "span_enabled",
+            "trace",
+            "trace_span",
+            "warn",
+            "warn_span"
+        ]
+    },
+    "rust-analyzer.assist.preferSelf": true,
+    "rust-analyzer.check.command": "clippy",
+    "evenBetterToml.formatter.arrayTrailingComma": true,
+    "[rust]": {
+        "editor.formatOnSave": true
+    },
+}

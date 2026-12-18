@@ -1,0 +1,9 @@
+[alias]
+xtask = "run --package {{project-name}}-xtask --"
+
+{%- if use_mold %}
+
+[target.'cfg(target_os = "linux")']
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld={{mold_path}}"]
+{%- endif %}

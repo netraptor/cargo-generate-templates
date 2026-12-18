@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: {{license}}
+
+use cargo_metadata::{Metadata, MetadataCommand};
+use color_eyre::{Result, eyre::Context};
+
+
+#[allow(unused)]
+pub fn task_step<M: std::fmt::Display>(msg: M) {
+    println!("==> {msg}");
+}
+
+#[allow(unused)]
+pub fn get_cargo_metadata() -> Result<Metadata> {
+    MetadataCommand::new()
+        .exec()
+        .wrap_err("Could not obtain metadata for the current cargo workspace")
+}

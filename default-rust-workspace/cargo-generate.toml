@@ -1,0 +1,23 @@
+[template]
+cargo_generate_version = ">=0.26.0"
+fmt = false
+
+[hooks]
+pre = [
+    "prehook_license.rhai",
+    "rename-main-crate-folder.rhai",
+    "mold-path.rhai",
+]
+post = [
+    "update-deps.rhai",
+]
+
+[placeholders.rust-version]
+prompt = "What is the minimum rust version for the project?"
+type = "string"
+default = "1.100.0"
+
+[placeholders.use_mold]
+prompt = "Use the mold linker on Linux?"
+type = "bool"
+default = true
