@@ -1,5 +1,5 @@
 [template]
 sub_templates = [
-    "rust-workspace",
-    "rust-project",
+    "old-rust-workspace",
+    "old-rust-project",
 ]
