@@ -15,7 +15,7 @@ post = [
 [placeholders.rust-version]
 prompt = "What is the minimum rust version for the project?"
 type = "string"
-default = "1.100.0"
+default = "1.101.0"
 
 [placeholders.use_mold]
 prompt = "Use the mold linker on Linux?"

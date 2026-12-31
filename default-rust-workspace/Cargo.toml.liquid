@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "tools/*"]
+default-members = ["crates/{{project-name}}"]
 
 [workspace.package]
 version = "0.1.0-dev"
@@ -10,15 +11,28 @@ edition = "2024"
 rust-version = "{{rust-version}}"
 repository = ""
 
+[profile.release]
+opt-level = 3
+trim-paths = "object"
+codegen-units = 1
+lto = "thin"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
 [workspace.lints.rust]
-unsafe_code = "forbid"
+unsafe_code = "forbid"  # If some unsafe is needed, change to "deny" and add `#[allow(unsafe_code)]` where specifically needed
 missing_debug_implementations = "warn"
 unused_macro_rules = "warn"
 unused_qualifications = "warn"
 
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
-unwrap_used = "deny"
+unreadable_literal = "allow"  # To avoid clippy flagging RGBA color hex codes (e.g., 0xEB4507FF)
+unwrap_used = "deny"  # Should prefer `expect()` or proper error handling
 clone_on_ref_ptr = "deny"
 todo = "warn"
 unimplemented = "warn"
